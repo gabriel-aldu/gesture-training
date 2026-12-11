@@ -1,0 +1,11 @@
+# Python 3.10 - 3.12
+# For a specific CUDA/CPU build of torch, install torch first (see README).
+torch>=2.6,<3
+numpy>=1.24,<3
+PyYAML>=6
+onnx>=1.16
+onnxscript>=0.1
+onnxruntime>=1.17
+# Hand tracking (collect.py and infer.py). It brings OpenCV (opencv-contrib-python);
+# do not also install opencv-python, the two overwrite each other.
+mediapipe>=0.10.14

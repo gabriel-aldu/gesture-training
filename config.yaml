@@ -1,0 +1,25 @@
+data_dir: data/raw        # data/raw/<session>/<gesture>/*.npz
+output_dir: runs
+export_dir: exported      # the latest trained model is copied here
+
+device: cuda              # cuda | cpu
+
+clip_seconds: 1.5         # length of one gesture, static or dynamic
+seq_len: 32               # frames per clip after resampling
+
+batch_size: 64
+epochs: 150
+lr: 2.0e-3
+weight_decay: 1.0e-2
+label_smoothing: 0.05
+patience: 30              # early stopping on validation loss
+seed: 42
+
+val_fraction: 0.15
+test_fraction: 0.15
+
+# true: every clip is also learned mirrored with the hands swapped, so a gesture
+# recorded with the right hand also works with the left one (a circle in either
+# direction). Set to false if mirroring changes a gesture's meaning, e.g. if you
+# have "swipe_left" and "swipe_right" or clockwise and counterclockwise circles.
+horizontal_flip: true
